@@ -1,0 +1,495 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Admin | ICCS Knowledge AI</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+
+    <script src="/js/admin.js" defer></script>
+    <script src="/js/agent.js" defer></script>
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            ICCS <span>Knowledge AI</span>
+        </div>
+
+        <div class="role">ADMIN WORKSPACE</div>
+
+        <nav aria-label="Workspace navigation">
+
+            <a class="active"
+               href="/admin.html"
+               aria-current="page">
+                Knowledge Base
+            </a>
+
+            <a href="#agentConfiguration">
+                Agent Configuration
+            </a>
+
+            <a href="/">
+                AI Assistant
+            </a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+            ICCS Knowledge AI
+        </div>
+
+    </aside>
+
+    <main class="workspace">
+
+        <!-- PAGE HEADER -->
+
+        <header class="page-header">
+
+            <div>
+                <h1>Knowledge Base</h1>
+
+                <p>
+                    Manage, organize and maintain
+                    your enterprise knowledge.
+                </p>
+            </div>
+
+            <a class="button secondary" href="/">
+                Open AI Assistant
+            </a>
+
+        </header>
+
+        <noscript>
+            <p class="error-message">
+                JavaScript is required to manage
+                knowledge sources and agent settings.
+            </p>
+        </noscript>
+
+        <!-- KNOWLEDGE STATISTICS -->
+
+        <section class="stats"
+                 aria-label="Knowledge statistics"
+                 aria-live="polite">
+
+            <div class="stat">
+                <span>Total Sources</span>
+                <strong id="totalSources">0</strong>
+            </div>
+
+            <div class="stat">
+                <span>Ready Sources</span>
+                <strong id="readySources">0</strong>
+            </div>
+
+            <div class="stat">
+                <span>Indexed Chunks</span>
+                <strong id="totalChunks">0</strong>
+            </div>
+
+        </section>
+
+        <!-- ADD KNOWLEDGE -->
+
+        <section class="panel"
+                 aria-labelledby="uploadHeading">
+
+            <h2 id="uploadHeading">
+                Add Knowledge
+            </h2>
+
+            <p>
+                Upload and organize knowledge sources
+                to provide accurate, context-aware
+                answers through your AI assistant.
+            </p>
+
+            <form id="uploadForm"
+                  method="post"
+                  enctype="multipart/form-data">
+
+                <div class="form-grid">
+
+                    <div class="field">
+
+                        <label for="title">
+                            Knowledge Title *
+                        </label>
+
+                        <input type="text"
+                               id="title"
+                               name="title"
+                               maxlength="255"
+                               placeholder="Enter knowledge title"
+                               required>
+
+                    </div>
+
+                    <div class="field">
+
+                        <label for="keywords">
+                            Keywords
+                        </label>
+
+                        <input type="text"
+                               id="keywords"
+                               name="keywords"
+                               placeholder="HR, Policies, Attendance"
+                               aria-describedby="keywordsHelp">
+
+                        <small id="keywordsHelp">
+                            Separate keywords using commas.
+                        </small>
+
+                    </div>
+
+                </div>
+
+                <div class="field">
+
+                    <label for="description">
+                        Description
+                    </label>
+
+                    <textarea
+                            id="description"
+                            name="description"
+                            rows="4"
+                            placeholder="Describe the purpose and content of this knowledge source..."></textarea>
+
+                </div>
+
+                <div class="field">
+
+                    <label for="file">
+                        Knowledge Document *
+                    </label>
+
+                    <input type="file"
+                           id="file"
+                           name="file"
+                           accept=".pdf,application/pdf"
+                           aria-describedby="fileHelp"
+                           required>
+
+                    <small id="fileHelp">
+                        Currently supported: PDF.
+                        Maximum file size: 25 MB.
+                    </small>
+
+                </div>
+
+                <button id="uploadBtn" type="submit">
+                    Upload &amp; Index Knowledge
+                </button>
+
+                <div id="uploadStatus"
+                     role="status"
+                     aria-live="polite"
+                     aria-atomic="true">
+                </div>
+
+            </form>
+
+        </section>
+
+        <!-- KNOWLEDGE SOURCES -->
+
+        <section class="panel"
+                 aria-labelledby="sourcesHeading">
+
+            <div class="section-header">
+
+                <div>
+
+                    <h2 id="sourcesHeading">
+                        Knowledge Sources
+                    </h2>
+
+                    <p>
+                        View and manage indexed knowledge.
+                    </p>
+
+                </div>
+
+                <button type="button"
+                        class="secondary"
+                        id="refreshBtn">
+                    Refresh
+                </button>
+
+            </div>
+
+            <div class="table-wrapper"
+                 role="region"
+                 aria-label="Knowledge sources table"
+                 tabindex="0">
+
+                <table aria-labelledby="sourcesHeading">
+
+                    <thead>
+
+                        <tr>
+                            <th scope="col">Title</th>
+                            <th scope="col">Document</th>
+                            <th scope="col">Status</th>
+                            <th scope="col">Chunks</th>
+                            <th scope="col">Action</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="knowledgeTable">
+
+                        <tr>
+                            <td colspan="5">
+                                Loading knowledge sources...
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <!-- AGENT CONFIGURATION -->
+
+        <section class="panel"
+                 id="agentConfiguration"
+                 aria-labelledby="agentConfigHeading">
+
+            <div class="section-header">
+
+                <div>
+
+                    <h2 id="agentConfigHeading">
+                        Agent Configuration
+                    </h2>
+
+                    <p>
+                        Customize your AI assistant's identity,
+                        behaviour, language and responses.
+                    </p>
+
+                </div>
+
+                <button type="button"
+                        class="secondary"
+                        id="reloadAgentBtn"
+                        disabled>
+                    Reload Settings
+                </button>
+
+            </div>
+
+            <form id="agentConfigForm">
+
+                <fieldset id="agentConfigFields"
+                          disabled
+                          style="border:0;padding:0;margin:0;min-width:0;">
+
+                    <!-- AGENT IDENTITY -->
+
+                    <h3>Agent Identity</h3>
+
+                    <div class="field">
+
+                        <label for="agentName">
+                            Agent Name *
+                        </label>
+
+                        <input type="text"
+                               id="agentName"
+                               name="name"
+                               maxlength="100"
+                               placeholder="ICCS Knowledge AI"
+                               required>
+
+                    </div>
+
+                    <div class="field">
+
+                        <label for="agentDescription">
+                            Agent Description *
+                        </label>
+
+                        <textarea
+                                id="agentDescription"
+                                name="description"
+                                rows="3"
+                                maxlength="500"
+                                placeholder="Describe the purpose of your AI assistant..."
+                                required></textarea>
+
+                    </div>
+
+                    <div class="field">
+
+                        <label for="agentWelcome">
+                            Welcome Message *
+                        </label>
+
+                        <textarea
+                                id="agentWelcome"
+                                name="welcome"
+                                rows="3"
+                                maxlength="2000"
+                                placeholder="Welcome! How can I help you today?"
+                                required></textarea>
+
+                    </div>
+
+                    <!-- RESPONSE PREFERENCES -->
+
+                    <h3>Response Preferences</h3>
+
+                    <div class="form-grid">
+
+                        <div class="field">
+
+                            <label for="agentTone">
+                                Response Tone *
+                            </label>
+
+                            <select id="agentTone"
+                                    name="tone"
+                                    required>
+
+                                <option value="Professional">
+                                    Professional
+                                </option>
+
+                                <option value="Friendly">
+                                    Friendly
+                                </option>
+
+                                <option value="Formal">
+                                    Formal
+                                </option>
+
+                                <option value="Concise">
+                                    Concise
+                                </option>
+
+                                <option value="Supportive">
+                                    Supportive
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="field">
+
+                            <label for="agentLanguage">
+                                Response Language *
+                            </label>
+
+                            <select id="agentLanguage"
+                                    name="language"
+                                    required>
+
+                                <option value="User's language">
+                                    Automatically detect
+                                </option>
+
+                                <option value="English">
+                                    English
+                                </option>
+
+                                <option value="Hindi">
+                                    Hindi
+                                </option>
+
+                                <option value="Hinglish">
+                                    Hinglish
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+                    <!-- AGENT INSTRUCTIONS -->
+
+                    <h3>Agent Instructions</h3>
+
+                    <div class="field">
+
+                        <label for="agentInstructions">
+                            Additional Instructions
+                        </label>
+
+                        <textarea
+                                id="agentInstructions"
+                                name="instructions"
+                                rows="7"
+                                maxlength="4000"
+                                placeholder="Define how the assistant should respond, explain policies and interact with employees..."></textarea>
+
+                        <small>
+                            These instructions customize agent
+                            behaviour without replacing existing
+                            knowledge grounding and citation rules.
+                        </small>
+
+                    </div>
+
+                    <div class="field">
+
+                        <label for="agentFallback">
+                            Fallback Message *
+                        </label>
+
+                        <textarea
+                                id="agentFallback"
+                                name="fallback"
+                                rows="4"
+                                maxlength="1000"
+                                placeholder="Enter the response when sufficient knowledge is unavailable..."
+                                required></textarea>
+
+                    </div>
+
+                    <!-- SAVE CONFIGURATION -->
+
+                    <button type="submit"
+                            id="saveAgentBtn">
+                        Save Agent Configuration
+                    </button>
+
+                </fieldset>
+
+                <div id="agentConfigStatus"
+                     role="status"
+                     aria-live="polite"
+                     aria-atomic="true">
+
+                    Loading agent configuration...
+
+                </div>
+
+            </form>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

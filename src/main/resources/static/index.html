@@ -1,0 +1,213 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="ICCS Knowledge AI — enterprise knowledge assistant.">
+
+    <title>ICCS Knowledge AI</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+
+    <script defer src="/js/chat.js"></script>
+
+    <script defer src="/js/navigation.js"></script>
+
+    <script>
+
+        document.addEventListener("DOMContentLoaded", async () => {
+
+            try {
+
+                if (typeof KnowledgeNavigation === "undefined" ||
+                    typeof KnowledgeNavigation.initialize !== "function") {
+
+                    throw new Error(
+                        "Knowledge navigation script unavailable."
+                    );
+                }
+
+                await KnowledgeNavigation.initialize();
+
+            } catch (error) {
+
+                console.error(
+                    "Knowledge navigation initialization failed:",
+                    error
+                );
+            }
+
+        }, { once: true });
+
+    </script>
+
+</head>
+
+<body>
+
+    <!-- ======================================
+         SIDEBAR
+    ======================================= -->
+
+    <aside class="sidebar"
+           aria-label="Workspace sidebar">
+
+        <div class="brand">
+            ICCS <span>Knowledge AI</span>
+        </div>
+
+        <div class="role">
+            USER WORKSPACE
+        </div>
+
+        <button type="button"
+                class="new-chat"
+                id="newChat">
+
+            + New Conversation
+
+        </button>
+
+        <nav aria-label="Workspace navigation">
+
+            <a class="active"
+               href="/"
+               aria-current="page">
+
+                AI Assistant
+
+            </a>
+
+            <a href="/admin.html">
+
+                Knowledge Base
+
+            </a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+
+            Powered by ICCS Knowledge AI
+
+        </div>
+
+    </aside>
+
+    <!-- ======================================
+         CHAT WORKSPACE
+    ======================================= -->
+
+    <main class="chat-workspace">
+
+        <!-- CHAT HEADER -->
+
+        <header class="chat-header">
+
+            <div>
+
+                <h2 id="agentName">
+                    ICCS Knowledge Assistant
+                </h2>
+
+                <p id="agentDescription">
+                    Enterprise knowledge at your fingertips
+                </p>
+
+            </div>
+
+            <span class="online">
+                Knowledge Assistant
+            </span>
+
+        </header>
+
+        <!-- CONVERSATION AREA -->
+
+        <section id="messages"
+                 class="messages"
+                 role="log"
+                 aria-label="Conversation"
+                 aria-live="polite"
+                 aria-relevant="additions text"
+                 aria-atomic="false">
+
+            <div class="welcome" id="welcome">
+
+                <div class="ai-logo"
+                     aria-hidden="true">
+
+                    AI
+
+                </div>
+
+                <h1 id="welcomeTitle">
+                    How can I help you today?
+                </h1>
+
+                <p id="welcomeMessage">
+                    Select a menu or ask your question directly.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- CHAT COMPOSER -->
+
+        <div class="composer-area">
+
+            <form id="chatForm"
+                  class="composer"
+                  aria-label="Ask the knowledge assistant">
+
+                <textarea
+                        id="question"
+                        name="question"
+                        aria-label="Your question"
+                        aria-describedby="answerNotice"
+                        placeholder="Ask anything about your knowledge base..."
+                        maxlength="10000"
+                        rows="2"
+                        required></textarea>
+
+                <button id="sendBtn"
+                        type="submit">
+
+                    Send ↑
+
+                </button>
+
+            </form>
+
+            <small id="answerNotice">
+
+                Answers are generated from retrieved knowledge.
+                Verify important information.
+
+            </small>
+
+            <noscript>
+
+                <p>
+                    JavaScript is required to use the
+                    knowledge assistant. Please enable
+                    it in your browser.
+                </p>
+
+            </noscript>
+
+        </div>
+
+    </main>
+
+</body>
+
+</html>

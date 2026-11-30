@@ -1,0 +1,79 @@
+
+# Maven
+HELP.md
+target/
+!.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+# STS
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+
+# IntelliJ IDEA
+.idea/
+*.iws
+*.iml
+*.ipr
+
+# NetBeans
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+build/
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+# VS Code
+.vscode/
+
+# Environment and credentials
+.env
+.env.*
+!.env.example
+application-local.properties
+application-secret.properties
+*.pem
+*.key
+
+# Logs
+logs/
+*.log
+
+# Uploaded knowledge documents
+uploads/
+documents/
+knowledge-data/
+*.pdf
+*.docx
+*.xlsx
+*.zip
+
+# Database backups
+*.db
+*.sqlite
+*.sqlite3
+*.dump
+*.backup
+
+# Temporary files
+temp/
+tmp/
+*.tmp
+
+# Operating system
+.DS_Store
+Thumbs.db
+# Internal reports and database backups
+/knowledge_ai_before_phase6.sql
+/Attendance_Comparison.csv
+/ICCS_Knowledge_Audit.csv
+/attendance_row_sentences.txt
+/EXTRACTION_FIX_REPORT.md
