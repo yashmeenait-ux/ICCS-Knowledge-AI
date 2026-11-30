@@ -1,0 +1,66 @@
+
+# Git
+.git/
+.gitignore
+.gitattributes
+
+# Build files
+target/
+build/
+dist/
+
+# IDE files
+.idea/
+.vscode/
+.settings/
+.project
+.classpath
+*.iml
+
+# Credentials
+.env
+.env.*
+application-local.properties
+application-secret.properties
+*.pem
+*.key
+
+# Logs
+logs/
+*.log
+
+# Uploaded documents
+uploads/
+documents/
+knowledge-data/
+*.pdf
+*.docx
+*.xlsx
+*.zip
+
+# Database backups
+*.sql
+*.db
+*.sqlite
+*.sqlite3
+*.dump
+*.backup
+
+# Internal reports
+Attendance_Comparison.csv
+ICCS_Knowledge_Audit.csv
+attendance_row_sentences.txt
+EXTRACTION_FIX_REPORT.md
+
+# Temporary files
+temp/
+tmp/
+*.tmp
+
+# Operating system
+.DS_Store
+Thumbs.db
+
+# Local Docker configuration
+compose.yaml
+docker-compose.yml
